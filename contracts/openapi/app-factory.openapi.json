@@ -1,0 +1,571 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry App Factory API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/workspaces/{workspaceId}/app-factory/jobs": {
+      "get": {
+        "operationId": "listAppFactoryJobs",
+        "responses": {
+          "200": {
+            "description": "Workspace app factory jobs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppFactoryJob"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createAppFactoryJob",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAppFactoryJobRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created app factory job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryJob"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/validate": {
+      "post": {
+        "operationId": "validateAppFactoryJob",
+        "responses": {
+          "200": {
+            "description": "Validated app factory job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryJob"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "App factory validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/publish": {
+      "post": {
+        "operationId": "publishAppFactoryJob",
+        "responses": {
+          "200": {
+            "description": "Published app factory job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryPublishResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/repair": {
+      "post": {
+        "operationId": "repairAppFactoryJob",
+        "responses": {
+          "200": {
+            "description": "Queued app factory repair input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryJob"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/logs": {
+      "get": {
+        "operationId": "listAppFactoryJobLogs",
+        "responses": {
+          "200": {
+            "description": "App factory job lifecycle logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppFactoryJobLog"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files": {
+      "get": {
+        "operationId": "listAppFactoryDraftFiles",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draft directory entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteAppFactoryDraftFile",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted draft file entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/preview": {
+      "get": {
+        "operationId": "previewAppFactoryDraftFile",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draft file preview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilePreview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/search": {
+      "get": {
+        "operationId": "searchAppFactoryDraftFiles",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Draft file search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileSearchResult"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/write": {
+      "post": {
+        "operationId": "writeAppFactoryDraftFile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WriteAppFactoryDraftFileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Written draft file entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/directory": {
+      "post": {
+        "operationId": "createAppFactoryDraftDirectory",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAppFactoryDraftDirectoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created draft directory entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/copy": {
+      "post": {
+        "operationId": "copyAppFactoryDraftFile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyAppFactoryDraftFileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Copied draft file entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/draft/files/move": {
+      "post": {
+        "operationId": "moveAppFactoryDraftFile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveAppFactoryDraftFileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Moved draft file entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/app-factory/jobs/{jobId}/rollback": {
+      "post": {
+        "operationId": "rollbackAppFactoryJob",
+        "responses": {
+          "200": {
+            "description": "Rolled back app factory job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppFactoryPublishResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateAppFactoryJobRequest": {
+        "type": "object",
+        "required": ["prompt"],
+        "properties": {
+          "prompt": { "type": "string" },
+          "provider": { "type": "string" },
+          "target": { "type": "string" }
+        }
+      },
+      "AppFactoryJob": {
+        "type": "object",
+        "required": ["id", "workspaceId", "prompt", "provider", "target", "draftDir", "status", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "workspaceId": { "type": "string" },
+          "prompt": { "type": "string" },
+          "provider": { "type": "string" },
+          "target": { "type": "string" },
+          "agentSessionId": { "type": "string" },
+          "draftDir": { "type": "string" },
+          "status": { "type": "string", "enum": ["drafting", "validation_failed", "validated", "published", "rolled_back"] },
+          "validationError": { "type": "string" },
+          "manifest": { "$ref": "#/components/schemas/AppManifest" },
+          "installationId": { "type": "string" },
+          "versionsDir": { "type": "string" },
+          "activeVersionId": { "type": "string" },
+          "publishedVersions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppFactoryPublishedVersion"
+            }
+          },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AppFactoryPublishedVersion": {
+        "type": "object",
+        "required": ["id", "packageDir", "manifest", "publishedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "packageDir": { "type": "string" },
+          "manifest": { "$ref": "#/components/schemas/AppManifest" },
+          "publishedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AppFactoryJobLog": {
+        "type": "object",
+        "required": ["id", "jobId", "sequence", "level", "message", "createdAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "jobId": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "level": { "type": "string", "enum": ["info", "error"] },
+          "message": { "type": "string" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "FileEntry": {
+        "type": "object",
+        "required": ["name", "path", "kind", "bytes"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "kind": { "type": "string", "enum": ["file", "directory"] },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "FilePreview": {
+        "type": "object",
+        "required": ["path", "content", "bytes"],
+        "properties": {
+          "path": { "type": "string" },
+          "content": { "type": "string" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "FileSearchResult": {
+        "type": "object",
+        "required": ["path", "score"],
+        "properties": {
+          "path": { "type": "string" },
+          "score": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "WriteAppFactoryDraftFileRequest": {
+        "type": "object",
+        "required": ["path", "content"],
+        "properties": {
+          "path": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      },
+      "CreateAppFactoryDraftDirectoryRequest": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" }
+        }
+      },
+      "CopyAppFactoryDraftFileRequest": {
+        "type": "object",
+        "required": ["fromPath", "toPath"],
+        "properties": {
+          "fromPath": { "type": "string" },
+          "toPath": { "type": "string" }
+        }
+      },
+      "MoveAppFactoryDraftFileRequest": {
+        "type": "object",
+        "required": ["fromPath", "toPath"],
+        "properties": {
+          "fromPath": { "type": "string" },
+          "toPath": { "type": "string" }
+        }
+      },
+      "AppFactoryPublishResult": {
+        "type": "object",
+        "required": ["job", "installation"],
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/AppFactoryJob"
+          },
+          "installation": {
+            "$ref": "#/components/schemas/AppInstallation"
+          }
+        }
+      },
+      "AppFactoryValidationError": {
+        "type": "object",
+        "required": ["code", "message", "job"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "job": {
+            "$ref": "#/components/schemas/AppFactoryJob"
+          }
+        }
+      },
+      "AppInstallation": {
+        "type": "object",
+        "required": ["id", "workspaceId", "packageDir", "manifest", "dataDir", "logDir", "runDir", "logs", "status", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "workspaceId": { "type": "string" },
+          "packageDir": { "type": "string" },
+          "manifest": { "$ref": "#/components/schemas/AppManifest" },
+          "dataDir": { "type": "string" },
+          "logDir": { "type": "string" },
+          "runDir": { "type": "string" },
+          "logs": { "$ref": "#/components/schemas/AppLogPaths" },
+          "runtimeUrl": { "type": "string" },
+          "status": { "type": "string", "enum": ["stopped", "running", "uninstalled"] },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AppManifest": {
+        "type": "object",
+        "required": ["schemaVersion", "appId", "version", "name", "runtime"],
+        "properties": {
+          "schemaVersion": { "type": "string", "enum": ["mavry.app.v1"] },
+          "appId": { "type": "string" },
+          "version": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["storage.appData", "network.loopback"]
+            },
+            "uniqueItems": true
+          },
+          "runtime": { "$ref": "#/components/schemas/AppRuntimeManifest" }
+        }
+      },
+      "AppRuntimeManifest": {
+        "type": "object",
+        "required": ["kind", "bootstrap"],
+        "properties": {
+          "kind": { "type": "string" },
+          "bootstrap": { "type": "string" },
+          "healthcheckPath": { "type": "string" },
+          "urlFile": { "type": "string" }
+        }
+      },
+      "AppLogPaths": {
+        "type": "object",
+        "required": ["stdoutPath", "stderrPath"],
+        "properties": {
+          "stdoutPath": { "type": "string" },
+          "stderrPath": { "type": "string" }
+        }
+      }
+    }
+  }
+}

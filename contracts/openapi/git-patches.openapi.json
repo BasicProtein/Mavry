@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Git Patch API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/git-patches/apply": {
+      "post": {
+        "operationId": "applyGitPatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GitPatchInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Applied patch",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GitPatchResult" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/git-patches/revert": {
+      "post": {
+        "operationId": "revertGitPatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GitPatchInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reverted patch",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GitPatchResult" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GitPatchInput": {
+        "type": "object",
+        "required": ["root", "patch"],
+        "properties": {
+          "root": { "type": "string" },
+          "patch": { "type": "string" }
+        }
+      },
+      "GitPatchResult": {
+        "type": "object",
+        "required": ["status", "root", "filesChanged"],
+        "properties": {
+          "status": { "type": "string" },
+          "root": { "type": "string" },
+          "filesChanged": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

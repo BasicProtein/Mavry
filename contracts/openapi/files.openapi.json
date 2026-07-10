@@ -1,0 +1,105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Files API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/workspaces/{workspaceId}/files": {
+      "get": {
+        "operationId": "listWorkspaceFiles",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Directory entries"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWorkspaceFile",
+        "responses": {
+          "200": {
+            "description": "Deleted file entry"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/preview": {
+      "get": {
+        "operationId": "previewWorkspaceFile",
+        "responses": {
+          "200": {
+            "description": "File preview"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/search": {
+      "get": {
+        "operationId": "searchWorkspaceFiles",
+        "responses": {
+          "200": {
+            "description": "File search results"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/write": {
+      "post": {
+        "operationId": "writeWorkspaceFile",
+        "responses": {
+          "200": {
+            "description": "Written file entry"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/directory": {
+      "post": {
+        "operationId": "createWorkspaceDirectory",
+        "responses": {
+          "200": {
+            "description": "Created directory entry"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/copy": {
+      "post": {
+        "operationId": "copyWorkspaceFile",
+        "responses": {
+          "200": {
+            "description": "Copied file entry"
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/files/move": {
+      "post": {
+        "operationId": "moveWorkspaceFile",
+        "responses": {
+          "200": {
+            "description": "Moved file entry"
+          }
+        }
+      }
+    }
+  }
+}

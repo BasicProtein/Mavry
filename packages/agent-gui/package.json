@@ -1,0 +1,11 @@
+{
+  "name": "@mavry/agent-gui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "node --check src/agentGuiController.mjs && node --check src/composerDraft.mjs && node --check src/conversationProjection.mjs && node --check src/conversationListProjection.mjs && node --check src/sessionViewProjection.mjs && node --check src/promptSerializer.mjs && node --check src/requestProjection.mjs && node --check src/providerTargetProjection.mjs && node --check src/mentionHref.mjs",
+    "test": "node --test src/**/*.test.mjs",
+    "build": "node --check src/agentGuiController.mjs && node --check src/composerDraft.mjs && node --check src/conversationProjection.mjs && node --check src/conversationListProjection.mjs && node --check src/sessionViewProjection.mjs && node --check src/promptSerializer.mjs && node --check src/requestProjection.mjs && node --check src/providerTargetProjection.mjs && node --check src/mentionHref.mjs"
+  }
+}

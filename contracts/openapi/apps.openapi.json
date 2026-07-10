@@ -1,0 +1,214 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Apps API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/workspaces/{workspaceId}/apps": {
+      "get": {
+        "operationId": "listApps",
+        "responses": {
+          "200": {
+            "description": "Workspace app installations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppInstallation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "installApp",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppInstallInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Installed app package",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apps/{appId}/start": {
+      "post": {
+        "operationId": "startApp",
+        "responses": {
+          "200": {
+            "description": "Started app installation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apps/{appId}/restart": {
+      "post": {
+        "operationId": "restartApp",
+        "responses": {
+          "200": {
+            "description": "Restarted app installation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },    "/apps/{appId}/stop": {
+      "post": {
+        "operationId": "stopApp",
+        "responses": {
+          "200": {
+            "description": "Stopped app installation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apps/{appId}/logs": {
+      "get": {
+        "operationId": "getAppLogs",
+        "responses": {
+          "200": {
+            "description": "App log output",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppLogs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },    "/apps/{appId}": {
+      "delete": {
+        "operationId": "uninstallApp",
+        "responses": {
+          "200": {
+            "description": "Uninstalled app package",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInstallation"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppInstallInput": {
+        "type": "object",
+        "required": ["packageDir"],
+        "properties": {
+          "packageDir": { "type": "string" }
+        }
+      },
+      "AppLogs": {
+        "type": "object",
+        "required": ["appId", "stdout", "stderr", "stdoutPath", "stderrPath"],
+        "properties": {
+          "appId": { "type": "string" },
+          "stdout": { "type": "string" },
+          "stderr": { "type": "string" },
+          "stdoutPath": { "type": "string" },
+          "stderrPath": { "type": "string" }
+        }
+      },      "AppInstallation": {
+        "type": "object",
+        "required": ["id", "workspaceId", "packageDir", "manifest", "dataDir", "logDir", "runDir", "logs", "status", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "workspaceId": { "type": "string" },
+          "packageDir": { "type": "string" },
+          "manifest": { "$ref": "#/components/schemas/AppManifest" },
+          "dataDir": { "type": "string" },
+          "logDir": { "type": "string" },
+          "runDir": { "type": "string" },
+          "logs": { "$ref": "#/components/schemas/AppLogPaths" },
+          "runtimeUrl": { "type": "string" },
+          "status": { "type": "string", "enum": ["stopped", "running", "uninstalled"] },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AppManifest": {
+        "type": "object",
+        "required": ["schemaVersion", "appId", "version", "name", "runtime"],
+        "properties": {
+          "schemaVersion": { "type": "string", "enum": ["mavry.app.v1"] },
+          "appId": { "type": "string" },
+          "version": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["storage.appData", "network.loopback"]
+            },
+            "uniqueItems": true
+          },
+          "runtime": { "$ref": "#/components/schemas/AppRuntimeManifest" }
+        }
+      },
+      "AppRuntimeManifest": {
+        "type": "object",
+        "required": ["kind", "bootstrap"],
+        "properties": {
+          "kind": { "type": "string" },
+          "bootstrap": { "type": "string" },
+          "healthcheckPath": { "type": "string" },
+          "urlFile": { "type": "string" }
+        }
+      },
+      "AppLogPaths": {
+        "type": "object",
+        "required": ["stdoutPath", "stderrPath"],
+        "properties": {
+          "stdoutPath": { "type": "string" },
+          "stderrPath": { "type": "string" }
+        }
+      }
+    }
+  }
+}

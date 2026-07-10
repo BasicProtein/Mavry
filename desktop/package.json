@@ -1,0 +1,20 @@
+{
+  "name": "@mavry/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "typecheck": "node --check scripts/bundle.mjs && node --check scripts/package-archive.mjs && node --check scripts/smoke-start.mjs && node --check scripts/verify-release.mjs && node --check src/main/daemonSupervisor.mjs && node --check src/main/main.mjs && node --check src/preload/backendConfig.mjs && node --check src/preload/preload.mjs && node --check src/renderer/app.mjs && node --check src/renderer/src/features/workspace/agentActions.mjs && node --check src/renderer/src/features/workspace/agentGuiDesktopAdapter.mjs && node --check src/renderer/src/features/workspace/agentGuiWorkspaceController.mjs && node --check src/renderer/src/features/workspace/agentPaneController.mjs && node --check src/renderer/src/features/workspace/agentPaneShell.mjs && node --check src/renderer/src/features/workspace/agentPaneViewModel.mjs && node --check src/renderer/src/features/workspace/appCenterActions.mjs && node --check src/renderer/src/features/workspace/appCenterProjection.mjs && node --check src/renderer/src/features/workspace/appLaunchIntent.mjs && node --check src/renderer/src/features/workspace/appFactoryActions.mjs && node --check src/renderer/src/features/workspace/appFactoryProjection.mjs && node --check src/renderer/src/features/workspace/appFactoryPrimaryAction.mjs && node --check src/renderer/src/features/workspace/controlCenterController.mjs && node --check src/renderer/src/features/workspace/controlCenterProjection.mjs && node --check src/renderer/src/features/workspace/fileActions.mjs && node --check src/renderer/src/features/workspace/filePaneController.mjs && node --check src/renderer/src/features/workspace/taskActions.mjs && node --check src/renderer/src/features/workspace/terminalActions.mjs && node --check src/renderer/src/features/workspace/terminalPaneController.mjs && node --check src/renderer/src/features/workspace/terminalStreamClient.mjs && node --check src/renderer/src/features/workspace/webSurfaceController.mjs && node --check src/renderer/src/features/workspace/webSurfaceMount.mjs && node --check src/renderer/src/features/workspace/webSurfacePolicy.mjs && node --check src/renderer/src/features/workspace/workbenchActions.mjs && node --check src/renderer/src/features/workspace/workbenchPaneMount.mjs && node --check src/renderer/src/features/workspace/workbenchPaneProjection.mjs && node --check src/renderer/src/features/workspace/workbenchPaneShell.mjs && node --check src/renderer/src/features/workspace/workspaceScreenController.mjs && node --check src/renderer/src/features/workspace/workspaceScreenProjection.mjs && node --check src/renderer/src/features/workspace/workspaceStore.mjs && node --check src/renderer/src/features/workspace/workspaceSyncPlanner.mjs && node --check src/renderer/src/features/workspace/workspaceSyncService.mjs && node --check src/renderer/src/features/workspace/workspaceBackendClient.mjs && node --check src/renderer/src/features/workspace/workspaceEventConsumer.mjs && node --check src/renderer/src/features/workspace/workspaceEventStreamClient.mjs && node --check src/renderer/src/features/workspace/workspaceLiveSync.mjs",
+    "test": "node --test src/**/*.test.mjs",
+    "build": "pnpm typecheck && pnpm bundle",
+    "bundle": "node scripts/bundle.mjs",
+    "smoke:start": "node scripts/smoke-start.mjs",
+    "package:archive": "node scripts/package-archive.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
+  },
+  "main": "src/main/main.mjs",
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}

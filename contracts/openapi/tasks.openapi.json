@@ -1,0 +1,83 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Tasks API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/workspaces/{workspaceId}/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "responses": {
+          "200": {
+            "description": "Workspace tasks"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTask",
+        "responses": {
+          "201": {
+            "description": "Created task"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/status": {
+      "post": {
+        "operationId": "updateTaskStatus",
+        "responses": {
+          "200": {
+            "description": "Updated task status"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/runs": {
+      "get": {
+        "operationId": "listTaskRuns",
+        "responses": {
+          "200": {
+            "description": "Task run records"
+          }
+        }
+      },
+      "post": {
+        "operationId": "startTaskRun",
+        "responses": {
+          "201": {
+            "description": "Started task run"
+          }
+        }
+      }
+    },
+    "/task-runs/{runId}/logs": {
+      "get": {
+        "operationId": "listTaskRunLogs",
+        "responses": {
+          "200": {
+            "description": "Task run logs"
+          }
+        }
+      },
+      "post": {
+        "operationId": "appendTaskRunLog",
+        "responses": {
+          "201": {
+            "description": "Appended task run log"
+          }
+        }
+      }
+    },
+    "/task-runs/{runId}/complete": {
+      "post": {
+        "operationId": "completeTaskRun",
+        "responses": {
+          "200": {
+            "description": "Completed task run"
+          }
+        }
+      }
+    }
+  }
+}

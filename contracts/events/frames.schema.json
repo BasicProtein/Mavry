@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mavry.local/contracts/events/frames.schema.json",
+  "title": "MavryEventFrames",
+  "oneOf": [
+    {
+      "title": "ClientFrame",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["subscribe", "unsubscribe", "publish", "ping"]
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "afterCursor": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "ServerFrame",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ready", "ack", "event", "error", "pong", "gap"]
+        },
+        "event": {
+          "$ref": "envelope.schema.json"
+        },
+        "message": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "afterCursor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latestCursor": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

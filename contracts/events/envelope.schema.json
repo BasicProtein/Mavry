@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mavry.local/contracts/events/envelope.schema.json",
+  "title": "MavryEventEnvelope",
+  "type": "object",
+  "required": ["schemaVersion", "topic", "eventId", "cursor", "occurredAt"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "mavry.event.v1"
+    },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "workspace.changed",
+        "workbench.changed",
+        "file.changed",
+        "terminal.changed",
+        "agent.session.changed",
+        "agent.message.changed",
+        "agent.request.changed",
+        "task.changed",
+        "task.run.changed",
+        "app.changed",
+        "app.factory.job.changed"
+      ]
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cursor": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "workspaceId": {
+      "type": "string"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

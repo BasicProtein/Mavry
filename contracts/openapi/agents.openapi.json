@@ -1,0 +1,933 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Agent API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/agent-targets": {
+      "get": {
+        "operationId": "listAgentTargets",
+        "responses": {
+          "200": {
+            "description": "Detected agent provider targets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentTarget"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspaces/{workspaceId}/agent-sessions": {
+      "get": {
+        "operationId": "listAgentSessions",
+        "responses": {
+          "200": {
+            "description": "Agent sessions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentSession"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createAgentSession",
+        "responses": {
+          "201": {
+            "description": "Created agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentSessionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/input": {
+      "post": {
+        "operationId": "sendAgentInput",
+        "responses": {
+          "200": {
+            "description": "Created agent messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentMessage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendAgentInputRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/messages": {
+      "get": {
+        "operationId": "listAgentMessages",
+        "responses": {
+          "200": {
+            "description": "Agent messages after a version cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentMessage"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/tool-calls": {
+      "post": {
+        "operationId": "recordAgentToolCall",
+        "responses": {
+          "201": {
+            "description": "Created agent tool call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentToolCall"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordAgentToolCallRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/generated-files": {
+      "post": {
+        "operationId": "recordAgentGeneratedFile",
+        "responses": {
+          "201": {
+            "description": "Created agent generated file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGeneratedFile"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordAgentGeneratedFileRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/cancel": {
+      "post": {
+        "operationId": "cancelAgentSession",
+        "responses": {
+          "200": {
+            "description": "Canceled agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAgentActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/resume": {
+      "post": {
+        "operationId": "resumeAgentSession",
+        "responses": {
+          "200": {
+            "description": "Resumed agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAgentActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/pin": {
+      "post": {
+        "operationId": "pinAgentSession",
+        "responses": {
+          "200": {
+            "description": "Pinned agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAgentActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/unpin": {
+      "post": {
+        "operationId": "unpinAgentSession",
+        "responses": {
+          "200": {
+            "description": "Unpinned agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAgentActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/hide": {
+      "post": {
+        "operationId": "hideAgentSession",
+        "responses": {
+          "200": {
+            "description": "Hidden agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyAgentActionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}": {
+      "delete": {
+        "operationId": "deleteAgentSession",
+        "responses": {
+          "200": {
+            "description": "Deleted agent session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSession"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/requests": {
+      "get": {
+        "operationId": "listAgentRequests",
+        "responses": {
+          "200": {
+            "description": "Pending agent requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentRequests"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/approvals": {
+      "post": {
+        "operationId": "createAgentApproval",
+        "responses": {
+          "201": {
+            "description": "Created agent approval",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentApproval"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentApprovalRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-approvals/{approvalId}/resolve": {
+      "post": {
+        "operationId": "resolveAgentApproval",
+        "responses": {
+          "200": {
+            "description": "Resolved agent approval",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentApproval"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveAgentApprovalRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-sessions/{sessionId}/interactive": {
+      "post": {
+        "operationId": "createAgentInteractivePrompt",
+        "responses": {
+          "201": {
+            "description": "Created interactive prompt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentInteractivePrompt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentInteractiveRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent-interactive/{promptId}/answer": {
+      "post": {
+        "operationId": "answerAgentInteractivePrompt",
+        "responses": {
+          "200": {
+            "description": "Answered interactive prompt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentInteractivePrompt"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerAgentInteractiveRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentSession": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspaceId",
+          "provider",
+          "target",
+          "status",
+          "pinned",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspaceId": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "canceled",
+              "failed",
+              "waiting",
+              "hidden",
+              "deleted"
+            ]
+          },
+          "statusReason": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AgentTarget": {
+        "type": "object",
+        "required": [
+          "id",
+          "provider",
+          "target",
+          "label",
+          "status",
+          "authStatus",
+          "command"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "setup_required"
+            ]
+          },
+          "authStatus": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "signed_in",
+              "action_required"
+            ]
+          },
+          "statusReason": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "commandPath": {
+            "type": "string"
+          },
+          "detectedBy": {
+            "type": "string",
+            "enum": [
+              "path",
+              "builtin"
+            ]
+          },
+          "checkedBy": {
+            "type": "string",
+            "enum": [
+              "provider"
+            ]
+          }
+        }
+      },
+      "AgentRequests": {
+        "type": "object",
+        "required": [
+          "approvals",
+          "interactive"
+        ],
+        "properties": {
+          "approvals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentApproval"
+            }
+          },
+          "interactive": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentInteractivePrompt"
+            }
+          }
+        }
+      },
+      "AgentApproval": {
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "kind",
+          "summary",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved",
+              "denied",
+              "canceled"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AgentInteractivePrompt": {
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "question",
+          "choices",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "answered",
+              "canceled"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "answeredAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AgentMessage": {
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "version",
+          "role",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant",
+              "system",
+              "tool"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "toolCalls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentToolCall"
+            }
+          },
+          "generatedFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentGeneratedFile"
+            }
+          }
+        }
+      },
+      "AgentToolCall": {
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "messageId",
+          "name",
+          "status",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentGeneratedFile": {
+        "type": "object",
+        "required": [
+          "id",
+          "sessionId",
+          "messageId",
+          "path",
+          "change",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateAgentSessionRequest": {
+        "type": "object",
+        "required": [
+          "provider",
+          "target"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        }
+      },
+      "SendAgentInputRequest": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "RecordAgentToolCallRequest": {
+        "type": "object",
+        "required": [
+          "messageId",
+          "name",
+          "status",
+          "summary"
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "RecordAgentGeneratedFileRequest": {
+        "type": "object",
+        "required": [
+          "messageId",
+          "path",
+          "change",
+          "summary"
+        ],
+        "properties": {
+          "messageId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateAgentApprovalRequest": {
+        "type": "object",
+        "required": [
+          "kind",
+          "summary"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      },
+      "ResolveAgentApprovalRequest": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "denied"
+            ]
+          }
+        }
+      },
+      "CreateAgentInteractiveRequest": {
+        "type": "object",
+        "required": [
+          "question",
+          "choices"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AnswerAgentInteractiveRequest": {
+        "type": "object",
+        "required": [
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string"
+          }
+        }
+      },
+      "EmptyAgentActionRequest": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      }
+    }
+  }
+}

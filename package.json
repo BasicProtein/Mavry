@@ -1,0 +1,17 @@
+{
+  "name": "mavry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:boundaries": "node tools/scripts/policy-check.mjs --boundaries",
+    "check:contracts": "node tools/scripts/policy-check.mjs --contracts",
+    "check:i18n": "node tools/scripts/policy-check.mjs --i18n",
+    "lint": "node tools/scripts/policy-check.mjs",
+    "typecheck": "node tools/scripts/policy-check.mjs --contracts",
+    "test": "node --test tools/scripts/*.test.mjs",
+    "build": "node tools/scripts/policy-check.mjs --contracts && pnpm --filter @mavry/desktop build && pnpm --filter @mavry/agent-gui build",
+    "test:packages": "pnpm --filter @mavry/desktop test && pnpm --filter @mavry/agent-gui test"
+  },
+  "packageManager": "pnpm@9.15.9"
+}

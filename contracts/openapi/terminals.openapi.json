@@ -1,0 +1,95 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mavry Terminal API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/workspaces/{workspaceId}/terminals": {
+      "post": {
+        "operationId": "createTerminalSession",
+        "responses": {
+          "201": {
+            "description": "Created terminal session"
+          }
+        }
+      }
+    },
+    "/terminals/{sessionId}": {
+      "get": {
+        "operationId": "getTerminalSnapshot",
+        "responses": {
+          "200": {
+            "description": "Terminal session snapshot"
+          }
+        }
+      }
+    },
+    "/terminals/{sessionId}/stream": {
+      "get": {
+        "operationId": "openTerminalStream",
+        "description": "Upgrade to the dedicated terminal WebSocket stream.",
+        "responses": {
+          "101": {
+            "description": "Terminal stream accepted"
+          }
+        },
+        "x-mavry-frames": {
+          "client": [
+            "input",
+            "resize",
+            "snapshot",
+            "close"
+          ],
+          "server": [
+            "snapshot",
+            "input",
+            "resize",
+            "exit",
+            "error"
+          ]
+        }
+      }
+    },
+    "/terminals/{sessionId}/resize": {
+      "post": {
+        "operationId": "resizeTerminalSession",
+        "responses": {
+          "200": {
+            "description": "Resized terminal session"
+          }
+        }
+      }
+    },
+    "/terminals/{sessionId}/input": {
+      "post": {
+        "operationId": "sendTerminalInput",
+        "responses": {
+          "201": {
+            "description": "Recorded terminal input"
+          }
+        }
+      }
+    },
+    "/terminals/{sessionId}/output": {
+      "post": {
+        "operationId": "appendTerminalOutput",
+        "responses": {
+          "201": {
+            "description": "Recorded terminal output"
+          }
+        }
+      }
+    },
+    "/terminals/{sessionId}/close": {
+      "post": {
+        "operationId": "closeTerminalSession",
+        "responses": {
+          "200": {
+            "description": "Closed terminal session"
+          }
+        }
+      }
+    }
+  }
+}
